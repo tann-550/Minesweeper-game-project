@@ -1,0 +1,18 @@
+minesweeper-dsa/
+├── index.html              # Main appearance
+├── style.css               # Design
+└── src/
+    ├── main.js             # Build-up game (Starting point)
+    ├── dsa/                # Data Structure (contains Stack n Queue)
+    │   ├── Stack.js        # Use for Undo / Redo (LIFO)
+    │   └── Queue.js        # Use for BFS Algorithm (FIFO)
+    ├── models/             # Data & Rule
+    │   ├── Cell.js         
+    │   └── Board.js        # 2D-Array, use for mines and ...
+    ├── patterns/           # Design Patterns
+    │   ├── Command.js      # Command Pattern for open cell and flag
+    │   └── DifficultyStrategy.js # Strategy Pattern for Level (Easy, Medium, Hard)
+    ├── controllers/
+    │   └── GameController.js 
+    └── views/
+        └── GameView.js     # Observer Pattern
