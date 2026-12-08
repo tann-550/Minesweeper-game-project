@@ -5,26 +5,29 @@ export class Queue {
 		this.tail = 0;
 	}
 
-	// Similar with Stack, all algorithms in Queue also have complexity O(1)
-	// Enqueue and Dequeue
+	// Time Complexity: O(1)
 	enqueue(element) {
 		this.items[this.tail] = element;
 		this.tail++;
 	}
 
+	// Time Complexity: O(1)
 	dequeue() {
-		if (this.isEmpty()) {return null;}
+		if (this.isEmpty()) { return null; }
 
-		const item = this.items[this.head]; //const = constant
+		const item = this.items[this.head];
 		delete this.items[this.head];
 		this.head++;
 		return item;
 	}
 
-	isEmpty() {return this.tail - this.head == 0;}
+	// Time Complexity: O(1)
+	isEmpty() { return this.tail - this.head === 0; }
 
-	size() {return this.tail - this.head;}
+	// Time Complexity: O(1)
+	size() { return this.tail - this.head;}
 
+	// Time Complexity: O(1)
 	clear() {
 		this.items = {};
 		this.head = 0;
