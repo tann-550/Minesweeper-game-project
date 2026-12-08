@@ -12,6 +12,7 @@ export class Board {
 
 	createGrid() {
 		const grid = [];
+
 		for (let r = 0; r < this.rows; r++) {
 			const row = [];
 			for (let c = 0; c < this.cols; c++) {
@@ -19,18 +20,26 @@ export class Board {
 			}
 			grid.push(row);
 		}
+
 		return grid;
 	}
 
 	getNeighbors(row, col) {
 		const neighbors = [];
+
 		for (let dr = -1; dr <= 1; dr++) {
 			for (let dc = -1; dc <= 1; dc++) {
-				if (dr === 0 && dc === 0) continue;
-				const nr = row + dr;
-				const nc = col + dc;
-				if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
-					neighbors.push(this.grid[nr][nc]);
+				if (dr === 0 && dc === 0) {
+					continue;
+				}
+
+				const neighborRow = row + dr;
+				const neighborCol = col + dc;
+				const isInsideRows = neighborRow >= 0 && neighborRow < this.rows;
+				const isInsideCols = neighborCol >= 0 && neighborCol < this.cols;
+
+				if (isInsideRows && isInsideCols) {
+					neighbors.push(this.grid[neighborRow][neighborCol]);
 				}
 			}
 		}
@@ -38,15 +47,18 @@ export class Board {
 	}
 
 	placeMines(safeRow, safeCol) {
-		let placed = 0;
-		while (placed < this.totalMines) {
-			const r = Math.floor(Math.random() * this.rows);
-			const c = Math.floor(Math.random() * this.cols);
+		let placedMines = 0;
 
-			const inSafeZone = Math.abs(r - safeRow) <= 1 && Math.abs(c - safeCol) <= 1;
-			if (!this.grid[r][c].isMine && !inSafeZone) {
-				this.grid[r][c].isMine = true;
-				placed++;
+		while (placedMines < this.totalMines) {
+			const randomRow = Math.floor(Math.random() * this.rows);
+			const randomCol = Math.floor(Math.random() * this.cols);
+
+			const isNearFirstClick = Math.abs(randomRow - safeRow) <= 1 && Math.abs(randomCol - safeCol) <= 1;
+			const targetCell = this.grid[randomRow][randomCol];
+
+			if (!targetCell.isMine && !isNearFirstClick) {
+				targetCell.isMine = true;
+				placedMines++;
 			}
 		}
 		this.countNearMines();
@@ -55,50 +67,73 @@ export class Board {
 	countNearMines() {
 		for (let r = 0; r < this.rows; r++) {
 			for (let c = 0; c < this.cols; c++) {
-				if (this.grid[r][c].isMine) continue;
+				const currentCell = this.grid[r][c];
+
+				if (currentCell.isMine) {
+					continue;
+				}
+
 				const neighbors = this.getNeighbors(r, c);
-				this.grid[r][c].nearMines = neighbors.filter(n => n.isMine).length;
+				let mineCount = 0;
+
+				for (let i = 0; i < neighbors.length; i++) {
+					if (neighbors[i].isMine) {
+						mineCount++;
+					}
+				}
+				currentCell.nearMines = mineCount;
 			}
 		}
 	}
 
 	revealCell(row, col) {
-		const start = this.grid[row][col];
-		if (start.isRevealed || start.isFlagged) return [];
+		const startCell = this.grid[row][col];
 
+		if (startCell.isRevealed || startCell.isFlagged) {
+			return [];
+		}
 		if (this.firstClick) {
 			this.placeMines(row, col);
 			this.firstClick = false;
 		}
 
-		const revealed = [];
-		const queue = new Queue();
+		const revealedList = [];
+		const bfsQueue = new Queue();
 
-		start.isRevealed = true;
-		revealed.push(start);
+		startCell.isRevealed = true;
+		revealedList.push(startCell);
 
-		if (!start.isMine && start.nearMines === 0) {
-			queue.enqueue(start);
+		if (!startCell.isMine && startCell.nearMines === 0) {
+			bfsQueue.enqueue(startCell);
 		}
 
-		while (!queue.isEmpty()) {
-			const current = queue.dequeue();
-			for (const neighbor of this.getNeighbors(current.row, current.col)) {
+		while (!bfsQueue.isEmpty()) {
+			const currentCell = bfsQueue.dequeue();
+			const neighbors = this.getNeighbors(currentCell.row, currentCell.col);
+
+			for (let i = 0; i < neighbors.length; i++) {
+				const neighbor = neighbors[i];
+
 				if (!neighbor.isRevealed && !neighbor.isFlagged && !neighbor.isMine) {
 					neighbor.isRevealed = true;
-					revealed.push(neighbor);
+					revealedList.push(neighbor);
+
 					if (neighbor.nearMines === 0) {
-						queue.enqueue(neighbor);
+						bfsQueue.enqueue(neighbor);
 					}
 				}
 			}
 		}
-		return revealed;
+		return revealedList;
 	}
 
 	toggleFlag(row, col) {
 		const cell = this.grid[row][col];
-		if (cell.isRevealed) return false;
+
+		if (cell.isRevealed) {
+			return false;
+		}
+
 		cell.isFlagged = !cell.isFlagged;
 		return true;
 	}
@@ -107,7 +142,9 @@ export class Board {
 		for (let r = 0; r < this.rows; r++) {
 			for (let c = 0; c < this.cols; c++) {
 				const cell = this.grid[r][c];
-				if (!cell.isMine && !cell.isRevealed) return false;
+				if (!cell.isMine && !cell.isRevealed) {
+					return false;
+				}
 			}
 		}
 		return true;
