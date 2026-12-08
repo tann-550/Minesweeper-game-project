@@ -10,7 +10,7 @@ minesweeper-dsa/
     │   ├── Cell.js         
     │   └── Board.js        # 2D-Array, use for mines and ...
     ├── GamePlay/           # Design Patterns
-    │   ├── Action.js      # Command Pattern for Check Cell
+    │   ├── Action.js      # Command Pattern for Check Cell and Flag Cell
     │   └── Difficulty.js # Strategy Pattern for Level (Easy, Medium, Hard)
     ├── controllers/
     │   └── GameController.js 
