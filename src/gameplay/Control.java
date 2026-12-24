@@ -26,4 +26,14 @@ public class Control {
         }
         showCellChoices(row, col, tile);
     }
+    private void showCellChoices(int row, int col, JButton tile) {
+        JPopupMenu menu = new JPopupMenu();
+        menu.add("Flag").addActionListener(e -> game.toggleFlag(row, col));
+        menu.add("Reveal").addActionListener(e -> game.openCell(row, col));
+        menu.show(tile, 0, tile.getHeight());
+    }
 
+    public void render() {
+        view.render(game);
+    }
+}
