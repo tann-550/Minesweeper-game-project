@@ -1,18 +1,18 @@
 minesweeper-dsa/
 └── src/
-    ├── main.java             # Build-up game (Starting point)
-    ├── dsa/                # Data Structure (contains Stack n Queue)
-    │   ├── Stack.java        # Use for Undo / Redo (LIFO)
-    │   └── Queue.java       # Use for BFS Algorithm (FIFO)
-    ├── models/             # Data & Rule
-    │   ├── Board.java       
-    │   ├── Cell.java       
-    │   └── Command.java      # 2D-Array, use for mines and ...
-    ├── gameplay/           # Design Patterns
-    │   ├── Action.java       # Command Pattern for Check Cell and Flag Cell
-    │   ├── Difficulty.java   # Strategy Pattern for Level (Easy, Medium, Hard)
-    │   └── Control.java
-    └── gui/
-        ├── GamePanel.java       
-        ├── GameUI.java       
-        └── Theme.java       
+    ├── Main.java              # Entry point: creates the JFrame window and launches GamePanel
+    ├── dsa/                   # Custom data structures (Stack & Queue)
+    │   ├── Stack.java         # LIFO stack for Undo and Redo move history
+    │   └── Queue.java         # FIFO queue for BFS flood-fill traversal
+    ├── model/                 # Pure data model and core game rules
+    │   ├── Board.java         # 2D Cell array, mine placement, BFS reveal, and win check
+    │   ├── Cell.java          # Single grid cell (mine, revealed, flagged, nearMines)
+    │   └── Command.java       # Command pattern: OpenCell and FlagCell move objects
+    ├── gameplay/              # Game state, design patterns, and mouse input
+    │   ├── Action.java        # Command invoker: manages status, mines, and Undo/Redo stacks
+    │   ├── Difficulty.java    # Strategy pattern: Easy (9x9), Medium (16x16), Hard (16x30)
+    │   └── Control.java       # Mouse input handler for menu, buttons, board, and Shield hits
+    └── gui/                   # Swing and Graphics2D interface
+        ├── GamePanel.java     # Main panel, GameState (MENU/PLAYING), modes, lives, and timer
+        ├── GameUI.java        # Draws menu, scaled board, side panels, and end overlays
+        └── Theme.java         # Colors, gradients, and color lookup helpers
