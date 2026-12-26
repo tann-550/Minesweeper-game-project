@@ -1,18 +1,23 @@
-import dsa.Queue;
-import dsa.Stack;
+import gameplay.Action;
+import gameplay.Difficulty;
+import gui.GamePanel;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class main {
     public static void main(String[] args) {
-        Stack<String> undoStack = new Stack<>();
-        undoStack.push("Move 1: Open cell (0,0)");
-        undoStack.push("Move 2: Flagged at (1,2)");
+        SwingUtilities.invokeLater(() -> {
+            JFrame window = new JFrame("Minesweeper DSA");
+            Action game = new Action(new Difficulty.Easy());
+            GamePanel gp = new GamePanel(game);
 
-        System.out.println("Test undo Stack(pop): " + undoStack.pop());
-
-        Queue<String> bfsQueue = new Queue<>();
-        bfsQueue.enqueue("Cell (3,3)");
-        bfsQueue.enqueue("Cell (3,4)");
-
-        System.out.println("Test BFS Queue(dequeue): " + bfsQueue.dequeue());
+            window.add(gp);
+            window.pack();
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setResizable(false);
+            window.setLocationRelativeTo(null);
+            window.setVisible(true);
+            gp.requestFocusInWindow();
+        });
     }
 }

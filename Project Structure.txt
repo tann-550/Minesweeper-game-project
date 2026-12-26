@@ -10,7 +10,9 @@ minesweeper-dsa/
     │   └── Command.java      # 2D-Array, use for mines and ...
     ├── gameplay/           # Design Patterns
     │   ├── Action.java       # Command Pattern for Check Cell and Flag Cell
-    │   └── Difficulty.java   # Strategy Pattern for Level (Easy, Medium, Hard)
+    │   ├── Difficulty.java   # Strategy Pattern for Level (Easy, Medium, Hard)
     │   └── Control.java
-    └── views/
-        └── GameView.js     # Observer Pattern
+    └── gui/
+        ├── GamePanel.java       
+        ├── GameUI.java       
+        └── Theme.java       

@@ -30,7 +30,6 @@ public class Board {
                 newGrid[r][c] = new Cell(r, c);
             }
         }
-
         return newGrid;
     }
 
@@ -54,7 +53,6 @@ public class Board {
                 }
             }
         }
-
         return neighbors;
     }
 
@@ -76,7 +74,6 @@ public class Board {
                 placedMines++;
             }
         }
-
         countNearMines();
     }
 
