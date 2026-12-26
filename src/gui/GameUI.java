@@ -1,9 +1,7 @@
 package gui;
 
 import gameplay.Control;
-import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import model.Board;
@@ -15,6 +13,7 @@ public class GameUI extends JPanel {
 
     public GameUI(Control control) {
         this.control = control;
+        setBackground(Theme.GRID_LINE);
     }
 
     public void render(Board board, boolean playing) {
@@ -28,15 +27,14 @@ public class GameUI extends JPanel {
                 JButton tile = tiles[row][col];
                 tile.setText(labelFor(cell));
                 tile.setEnabled(playing && !cell.isRevealed);
-                tile.setContentAreaFilled(!cell.isRevealed);
-                tile.setBorderPainted(!cell.isRevealed);
+                Theme.paintTile(tile, cell);
             }
         }
     }
 
     private void buildGrid(int rows, int cols) {
         removeAll();
-        setLayout(new GridLayout(rows, cols, 1, 1));
+        setLayout(new GridLayout(rows, cols, Theme.TILE_GAP, Theme.TILE_GAP));
         tiles = new JButton[rows][cols];
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
@@ -50,8 +48,7 @@ public class GameUI extends JPanel {
 
     private JButton createTile(int row, int col) {
         JButton tile = new JButton();
-        tile.setPreferredSize(new Dimension(36, 36));
-        tile.setMargin(new Insets(0, 0, 0, 0));
+        Theme.styleTile(tile);
         tile.getAccessibleContext().setAccessibleName("Row " + (row + 1) + ", column " + (col + 1));
         tile.addActionListener(e -> control.onCellClicked(row, col, tile));
         return tile;
@@ -59,13 +56,13 @@ public class GameUI extends JPanel {
 
     private String labelFor(Cell cell) {
         if (cell.isFlagged) {
-            return "F";
+            return Theme.FLAG;
         }
         if (!cell.isRevealed) {
             return "";
         }
         if (cell.isMine) {
-            return "*";
+            return Theme.MINE;
         }
         return cell.nearMines == 0 ? "" : Integer.toString(cell.nearMines);
     }
