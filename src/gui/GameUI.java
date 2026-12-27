@@ -18,7 +18,7 @@ public class GameUI {
     public static final int BOARD_BOX_W = 740;
     public static final int BOARD_BOX_H = 560;
 
-    // 3 info boxes on the right
+    // 3 info boxes
     private static final int SIDE_X = 805;
     private static final int SIDE_W = 240;
     private static final int INFO_BOX_Y = 100;
@@ -140,7 +140,7 @@ public class GameUI {
 
         g2.setColor(Theme.TEXT);
         g2.setFont(new Font("Arial", Font.PLAIN, 20));
-        drawCenteredString(g2, "Click an option to select", 665);
+
     }
 
     private static void drawBoardArea(Graphics2D g2, Action game) {
@@ -280,7 +280,7 @@ public class GameUI {
         //stack history
         g2.setColor(Theme.ACCENT);
         g2.setFont(new Font("Arial", Font.BOLD, 16));
-        g2.drawString("DSA STACKS", textX, STACK_BOX_Y + 28);
+        g2.drawString("UNDO / REDO", textX, STACK_BOX_Y + 28);
 
         if (panel.getGameModeNumber() == 1) {
             drawSideButton(g2, UNDO_RECT, "UNDO (" + game.undoStack.size() + ")", !game.undoStack.isEmpty());
