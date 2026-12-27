@@ -20,7 +20,7 @@ A mouse-only Minesweeper game built with **Java Swing** and **Graphics2D** for *
 
 #### **Method 1: One-Click Run (Windows)**
 
-1. Double-click **`run.bat`** in the project root folder (requires JDK 8+ in `PATH`).
+1. Double-click **`MinesweeperDSA.bat`** in the project root folder (requires JDK 8+ in `PATH`).
 2. It compiles `src/main.java` (and its packages) into `out/` and launches the game automatically using:
 
 ```bat
