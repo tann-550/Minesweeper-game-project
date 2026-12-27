@@ -166,8 +166,8 @@ minesweeper-dsa/
 
 *IT013IU – Data Structure and Algorithm | Instructor: Dr. Tran Thanh Tung*
 
-| No. | Full Name | Student ID | Key Responsibilities & Deliverables |
-| :-: | :--- | :---: | :--- | :---: |
+| No. | Full Name | Student ID | Key Responsibilities & Deliverables
+| :-: | :--- | :---: | :--- |
 | 1 | Trần Nguyễn Thành An | ITCSIU25001 | Custom DSA classes (`Queue`, `Stack`), core model (`Board`, `Cell`, `Command`), `Action`/`Difficulty` logic, core gameplay mechanics, and presentation slides
 | 2 | Phan Hoàng An | ITCSIU25002 | Project architecture documentation (`Project Structure.txt`), early web prototype & assets, and report compilation
 | 3 | Phan Trần Nguyên Khang | ITCSIU25021 | Visual theme support and gameplay testing
