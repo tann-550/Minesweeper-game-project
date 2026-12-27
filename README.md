@@ -14,17 +14,33 @@ A mouse-only Minesweeper game built with **Java Swing** and **Graphics2D** for *
 ### **Directory Requirements**
 
 - All visuals are drawn with `Graphics2D`—no external asset folders (`sfx/`, `images/`) needed.
-- Contains **12 `.java` files** under `src/`.
+- Contains **12 `.java` files** under `src/` and **`run.bat`** in the project root folder.
 
 ### **Execution Procedures**
 
-Run from the project root directory (containing `src/`):
+#### **Method 1: One-Click Run (Windows)**
 
-#### **Method 1: Source Compilation (For Developer)**
+1. Double-click **`run.bat`** in the project root folder (requires JDK 8+ in `PATH`).
+2. It compiles `src/main.java` (and its packages) into `out/` and launches the game automatically using:
 
-1. **Compile:**
+```bat
+javac -d out -sourcepath src src\main.java
+java -cp out main
+```
+
+#### **Method 2: Run in an IDE**
+
+- **IntelliJ IDEA:** Open `minesweeper-dsa/`, mark `src/` as **Sources Root** (*right-click `src` → Mark Directory as → Sources Root*, if prompted), then run `src/main.java`.
+- **VS Code:** Install the **Extension Pack for Java**, open `minesweeper-dsa/`, and run `src/main.java`.
+
+#### **Method 3: Run from the Terminal (macOS / Linux / Windows)**
+
+From the project root directory (containing `src/`):
+
+1. **Create `out/` (if it doesn't exist) and compile:**
 
 ```bash
+mkdir -p out
 javac -d out -sourcepath src src/main.java
 ```
 
@@ -33,20 +49,6 @@ javac -d out -sourcepath src src/main.java
 ```bash
 java -cp out main
 ```
-
-*(Or open in **IntelliJ IDEA** and run `src/main.java`.)*
-
-#### **Method 2: Executable Deployment (For Player)**
-
-1. **Package into a `.jar`:**
-
-```bash
-jar cvfe MinesweeperDSA.jar main -C out .
-```
-
-2. **Launch:** Double-click **MinesweeperDSA.jar** or run `java -jar MinesweeperDSA.jar`.
-
----
 
 ## 🎮 Gameplay Mechanics & Logic
 
